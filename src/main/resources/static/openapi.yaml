@@ -1,0 +1,100 @@
+openapi: 3.0.3
+info:
+  title: Bodega Nomad demo API
+  version: 0.1.0
+components:
+  securitySchemes:
+    demoSession:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+  parameters:
+    csrf:
+      name: X-CSRF-TOKEN
+      in: header
+      required: true
+      schema: { type: string }
+    adjustmentId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+security:
+  - demoSession: []
+paths:
+  /api/csrf:
+    get:
+      security: []
+      summary: Get the current CSRF header and token
+      responses:
+        '200': { description: Token and header name }
+  /api/demo/session:
+    post:
+      security: []
+      summary: Select an identity in this browser's fictional workspace
+      parameters:
+        - $ref: '#/components/parameters/csrf'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [company, role]
+              properties:
+                company: { type: string, enum: [ANDES, COSTA] }
+                role: { type: string, enum: [OPERATOR, SUPERVISOR, AUDITOR] }
+      responses:
+        '200': { description: Active demo identity }
+        '403': { description: CSRF token missing or invalid }
+  /api/inventory:
+    get:
+      summary: List inventory for the active company
+      responses:
+        '200': { description: Array of SKU, name, units and revision }
+        '401': { description: Session required }
+  /api/adjustments:
+    get:
+      summary: List recent adjustments for the active company
+      responses:
+        '200': { description: Adjustment history }
+    post:
+      summary: Submit a physical count as operator
+      parameters:
+        - $ref: '#/components/parameters/csrf'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, units, reason]
+              properties:
+                sku: { type: string, maxLength: 30 }
+                units: { type: integer, minimum: 0, maximum: 100000 }
+                reason: { type: string, minLength: 5, maxLength: 220 }
+      responses:
+        '201': { description: Pending adjustment }
+        '400': { description: Invalid input }
+        '403': { description: Insufficient role or invalid CSRF token }
+        '404': { description: Unknown SKU for this company }
+        '409': { description: Count already matches inventory }
+  /api/adjustments/{id}:
+    get:
+      summary: View a single adjustment in the active company
+      parameters:
+        - $ref: '#/components/parameters/adjustmentId'
+      responses:
+        '200': { description: Adjustment with audit metadata }
+        '404': { description: Adjustment not found in the current company or workspace }
+  /api/adjustments/{id}/approve:
+    post:
+      summary: Approve an adjustment as supervisor
+      parameters:
+        - $ref: '#/components/parameters/adjustmentId'
+        - $ref: '#/components/parameters/csrf'
+      responses:
+        '200': { description: Applied or previously applied adjustment }
+        '403': { description: Insufficient role or invalid CSRF token }
+        '404': { description: Adjustment not found in the current company or workspace }
+        '409': { description: Inventory revision changed since the count was requested }

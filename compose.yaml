@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bodega
+      POSTGRES_USER: bodega
+      POSTGRES_PASSWORD: local-demo-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bodega -d bodega"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    volumes:
+      - stock:/var/lib/postgresql/data
+  app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bodega
+      SPRING_DATASOURCE_USERNAME: bodega
+      SPRING_DATASOURCE_PASSWORD: local-demo-only
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8895:8080"
+volumes:
+  stock:
