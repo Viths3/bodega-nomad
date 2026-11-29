@@ -1,6 +1,6 @@
 'use strict';
 const words = {
- es: {intro:'Registra las diferencias de inventario y revisa quiÃ©n autoriza cada ajuste.',contract:'Contrato de la API',session:'SesiÃ³n de demostraciÃ³n',company:'Empresa',role:'Rol',operator:'Operario',supervisor:'Supervisor',auditor:'Auditor',open:'Cambiar sesiÃ³n',inventory:'Existencias',adjust:'Solicitar ajuste',product:'Producto',units:'Unidades contadas',reason:'Motivo',request:'Enviar a revisiÃ³n',audit:'Historial de ajustes',footer:'Solo datos ficticios. Puedes alternar empresas y roles. La sesiÃ³n expira tras 30 minutos de inactividad y los datos se eliminan despuÃ©s de un dÃ­a.',pending:'Pendiente',approved:'Aprobado',approve:'Aprobar ajuste',requestedBy:'SolicitÃ³',approvedBy:'AprobÃ³',empty:'AÃºn no hay ajustes.',count:'unidades',success:'Solicitud guardada para revisiÃ³n.',done:'Ajuste aplicado.',conflict:'Las existencias cambiaron o el nuevo conteo coincide con el actual. Vuelve a revisar el producto.',error:'No se pudo completar. Revisa la sesiÃ³n e intÃ©ntalo de nuevo.'},
+ es: {intro:'Registra las diferencias de inventario y revisa quién autoriza cada ajuste.',contract:'Contrato de la API',session:'Sesión de demostración',company:'Empresa',role:'Rol',operator:'Operario',supervisor:'Supervisor',auditor:'Auditor',open:'Cambiar sesión',inventory:'Existencias',adjust:'Solicitar ajuste',product:'Producto',units:'Unidades contadas',reason:'Motivo',request:'Enviar a revisión',audit:'Historial de ajustes',footer:'Solo datos ficticios. Puedes alternar empresas y roles. La sesión expira tras 30 minutos de inactividad y los datos se eliminan después de un día.',pending:'Pendiente',approved:'Aprobado',approve:'Aprobar ajuste',requestedBy:'Solicitó',approvedBy:'Aprobó',empty:'Aún no hay ajustes.',count:'unidades',success:'Solicitud guardada para revisión.',done:'Ajuste aplicado.',conflict:'Las existencias cambiaron o el nuevo conteo coincide con el actual. Vuelve a revisar el producto.',error:'No se pudo completar. Revisa la sesión e inténtalo de nuevo.'},
  en: {intro:'Record stock discrepancies and see who authorizes each adjustment.',contract:'API contract',session:'Demo session',company:'Company',role:'Role',operator:'Operator',supervisor:'Supervisor',auditor:'Auditor',open:'Switch session',inventory:'Stock on hand',adjust:'Request adjustment',product:'Product',units:'Counted units',reason:'Reason',request:'Submit for review',audit:'Adjustment history',footer:'Fictional data only. Switch companies and roles to explore. Sessions expire after 30 minutes of inactivity and data is deleted after a day.',pending:'Pending',approved:'Approved',approve:'Approve adjustment',requestedBy:'Requested by',approvedBy:'Approved by',empty:'No adjustments yet.',count:'units',success:'Request saved for review.',done:'Adjustment applied.',conflict:'Stock changed or the new count matches the current quantity. Review the product and try again.',error:'Could not complete the action. Check your session and retry.'},
 };
 const $ = (id) => document.getElementById(id);
@@ -37,9 +37,9 @@ async function run(action) {
 function render() {
   const t = words[lang];
   document.documentElement.lang = lang;
-  $('language').textContent = lang === 'es' ? 'English' : 'EspaÃ±ol';
+  $('language').textContent = lang === 'es' ? 'English' : 'Español';
   for (const item of document.querySelectorAll('[data-t]')) item.textContent = t[item.dataset.t];
-  $('active').textContent = session ? session.company + ' Â· ' + t[session.role.toLowerCase()] : '';
+  $('active').textContent = session ? session.company + ' · ' + t[session.role.toLowerCase()] : '';
   $('status').textContent = t[message] ?? '';
   $('dashboard').hidden = !session;
   $('adjustment').hidden = session?.role !== 'OPERATOR';
@@ -61,10 +61,10 @@ function render() {
     const description = element('div','');
     const status = element('span',change.status === 'APPROVED' ? t.approved : t.pending);
     status.className = 'badge';
-    description.append(status, element('p',change.sku+' Â· '+change.beforeUnits+' â†’ '+change.targetUnits), element('p',change.reason));
+    description.append(status, element('p',change.sku+' · '+change.beforeUnits+' → '+change.targetUnits), element('p',change.reason));
     const format = new Intl.DateTimeFormat(lang === 'es' ? 'es-EC' : 'en-US',{dateStyle:'medium',timeStyle:'short'});
-    description.append(element('small',t.requestedBy+' '+change.requestedBy+' Â· '+format.format(new Date(change.requestedAt))));
-    if (change.approvedBy) description.append(element('small',t.approvedBy+' '+change.approvedBy+' Â· '+format.format(new Date(change.approvedAt))));
+    description.append(element('small',t.requestedBy+' '+change.requestedBy+' · '+format.format(new Date(change.requestedAt))));
+    if (change.approvedBy) description.append(element('small',t.approvedBy+' '+change.approvedBy+' · '+format.format(new Date(change.approvedAt))));
     li.append(description);
     if (session.role === 'SUPERVISOR' && change.status === 'PENDING') {
       const button = element('button',t.approve);

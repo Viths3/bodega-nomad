@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bodega Nomad | Inventario con aprobaciÃ³n</title><meta name="description" content="DemostraciÃ³n de inventario multiempresa con Java y Spring Security.">
+<title>Bodega Nomad | Inventario con aprobación</title><meta name="description" content="Demostración de inventario multiempresa con Java y Spring Security.">
 <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
 <body>
 <header><a href="https://viths-nomad.up.railway.app/#proyectos">Viths Nomad</a><button id="language" type="button">English</button></header>
 <main>
-  <div class="intro"><div><h1>Bodega Nomad</h1><p data-t="intro">Registra las diferencias de inventario y revisa quiÃ©n autoriza cada ajuste.</p></div><a href="/openapi.yaml" data-t="contract">Contrato de la API</a></div>
-  <section class="workspace" aria-labelledby="workspace-title"><h2 id="workspace-title" data-t="session">SesiÃ³n de demostraciÃ³n</h2>
+  <div class="intro"><div><h1>Bodega Nomad</h1><p data-t="intro">Registra las diferencias de inventario y revisa quién autoriza cada ajuste.</p></div><a href="/openapi.yaml" data-t="contract">Contrato de la API</a></div>
+  <section class="workspace" aria-labelledby="workspace-title"><h2 id="workspace-title" data-t="session">Sesión de demostración</h2>
     <form id="session"><label><span data-t="company">Empresa</span><select name="company"><option value="ANDES">Andes</option><option value="COSTA">Costa</option></select></label>
     <label><span data-t="role">Rol</span><select name="role"><option value="OPERATOR" data-t="operator">Operario</option><option value="SUPERVISOR" data-t="supervisor">Supervisor</option><option value="AUDITOR" data-t="auditor">Auditor</option></select></label>
-    <button type="submit" data-t="open">Cambiar sesiÃ³n</button></form>
+    <button type="submit" data-t="open">Cambiar sesión</button></form>
     <p id="active"></p>
   </section>
   <p id="status" role="status"></p>
@@ -22,11 +22,11 @@
         <label><span data-t="product">Producto</span><select name="sku" required></select></label>
         <label><span data-t="units">Unidades contadas</span><input name="units" type="number" min="0" max="100000" step="1" required></label>
         <label><span data-t="reason">Motivo</span><textarea name="reason" minlength="5" maxlength="220" rows="2" required></textarea></label>
-        <button class="primary" type="submit" data-t="request">Enviar a revisiÃ³n</button>
+        <button class="primary" type="submit" data-t="request">Enviar a revisión</button>
       </form>
     </section>
     <section aria-labelledby="audit-title"><h2 id="audit-title" data-t="audit">Historial de ajustes</h2><ul id="changes"></ul></section>
   </div>
-  <footer data-t="footer">Solo datos ficticios. Puedes alternar empresas y roles para probar los permisos. Los registros de cada sesiÃ³n se eliminan automÃ¡ticamente al caducar.</footer>
+  <footer data-t="footer">Solo datos ficticios. Puedes alternar empresas y roles para probar los permisos. Los registros de cada sesión se eliminan automáticamente al caducar.</footer>
 </main>
 </body></html>
