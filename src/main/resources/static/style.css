@@ -1,6 +1,6 @@
 /* Hallmark Â· scope: app Â· theme: custom Â· shape: inventory dashboard Â· v2.0.0 */
 /* Critique: make the active company and pending adjustment visible alongside stock. */
-:root{color-scheme:light;--paper:#eef1f3;--panel:#fff;--ink:#172830;--muted:#425c67;--line:#587783;--rule:#cdd9de;--accent:#16586a;--active:#0d3d4b;--on-accent:#fff;--signal:#e3f3ef;--disabled:#e2e8ea;--font:system-ui,sans-serif}
+:root{color-scheme:light;--paper:#eef1f3;--panel:#f9fdfd;--ink:#172830;--muted:#425c67;--line:#587783;--rule:#cdd9de;--accent:#16586a;--active:#0d3d4b;--on-accent:#f0fbfc;--signal:#e3f3ef;--disabled:#e2e8ea;--font:system-ui,sans-serif}
 *{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--font)}
 header,main{width:min(100% - 2rem,68rem);margin:auto}header,.intro,#session,li{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header{padding-block:1rem;border-bottom:1px solid var(--rule)}a{color:var(--accent)}
 .intro{padding-block:2.4rem}h1,h2,h3{line-height:1.12;min-width:0;overflow-wrap:break-word;text-wrap:balance;margin:0}h1{font-size:clamp(2.4rem,7vw,5.25rem);letter-spacing:-.07em}h2{font-size:1.45rem}h3{font-size:1.15rem}p{color:var(--muted);margin:.65rem 0}
