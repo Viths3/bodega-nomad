@@ -29,7 +29,7 @@ class Security {
             .securityContext(context -> context.securityContextRepository(contexts))
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
-                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/style.css", "/app.js", "/health", "/api/csrf", "/openapi.yaml").permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/style.css", "/app.js", "/viths-emblem.svg", "/health", "/api/csrf", "/openapi.yaml").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/demo/session").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/adjustments").hasRole("OPERATOR")
                 .requestMatchers(HttpMethod.POST, "/api/adjustments/*/approve").hasRole("SUPERVISOR")

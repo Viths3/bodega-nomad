@@ -2,30 +2,37 @@
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bodega Nomad | Inventario con aprobación</title><meta name="description" content="Demostración de inventario multiempresa con Java y Spring Security.">
-<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<link rel="stylesheet" href="/style.css?v=3"><script src="/app.js?v=3" defer></script></head>
 <body>
-<header><a href="https://viths-nomad.up.railway.app/#proyectos">Viths Nomad</a><button id="language" type="button">English</button></header>
+<header class="topbar"><a class="brand" href="https://viths-nomad.up.railway.app/"><img class="brand-icon" src="/viths-emblem.svg" alt="" width="40" height="40">Viths Nomad</a><div class="top-actions"><a href="/openapi.yaml" data-t="contract">Contrato de la API</a><button id="language" type="button">English</button></div></header>
 <main>
-  <div class="intro"><div><h1>Bodega Nomad</h1><p data-t="intro">Registra las diferencias de inventario y revisa quién autoriza cada ajuste.</p></div><a href="/openapi.yaml" data-t="contract">Contrato de la API</a></div>
-  <section class="workspace" aria-labelledby="workspace-title"><h2 id="workspace-title" data-t="session">Sesión de demostración</h2>
+  <div class="intro"><h1>Bodega Nomad</h1><p data-t="intro">Del conteo físico al ajuste aprobado, con historial de cada cambio.</p></div>
+  <section class="workspace" aria-labelledby="workspace-title"><div class="workspace-head"><div class="workspace-identity"><span class="company-mark" id="company-mark" data-company="ANDES" aria-hidden="true">A</span><div><h2 id="workspace-title" data-t="session">Espacio de trabajo</h2><p id="active" aria-live="polite"></p></div></div><span class="badge" data-t="demoData">Datos de ejemplo</span></div>
     <form id="session"><label><span data-t="company">Empresa</span><select name="company"><option value="ANDES">Andes</option><option value="COSTA">Costa</option></select></label>
     <label><span data-t="role">Rol</span><select name="role"><option value="OPERATOR" data-t="operator">Operario</option><option value="SUPERVISOR" data-t="supervisor">Supervisor</option><option value="AUDITOR" data-t="auditor">Auditor</option></select></label>
-    <button type="submit" data-t="open">Cambiar sesión</button></form>
-    <p id="active"></p>
+    <button id="apply-session" type="submit" class="primary" data-t="open">Abrir inventario</button></form>
+  </section>
+  <section id="start-guide" class="start-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title" data-t="guideTitle">Prueba un ajuste de principio a fin</h2>
+    <ol><li data-t="guideCount">Entra como operario y registra un conteo físico.</li><li data-t="guideApprove">Cambia a supervisor y aprueba el ajuste pendiente.</li><li data-t="guideAudit">Consulta quién hizo el cambio en el historial.</li></ol>
   </section>
   <p id="status" role="status"></p>
   <div class="views" id="dashboard" hidden>
-    <section aria-labelledby="inventory-title"><h2 id="inventory-title" data-t="inventory">Existencias</h2>
-      <ul id="stock"></ul>
+    <section aria-labelledby="inventory-title"><div class="section-head"><h2 id="inventory-title" data-t="inventory">Existencias</h2><span id="stock-count" class="quiet-label"></span></div>
+      <ul id="stock" class="stock-list"></ul>
       <form id="adjustment" hidden>
-        <h3 data-t="adjust">Solicitar ajuste</h3>
+        <h3 id="adjust-title" data-t="adjust">Registrar conteo físico</h3>
         <label><span data-t="product">Producto</span><select name="sku" required></select></label>
         <label><span data-t="units">Unidades contadas</span><input name="units" type="number" min="0" max="100000" step="1" required></label>
+        <p id="difference" class="quantity-preview" aria-live="polite"></p>
         <label><span data-t="reason">Motivo</span><textarea name="reason" minlength="5" maxlength="220" rows="2" required></textarea></label>
         <button class="primary" type="submit" data-t="request">Enviar a revisión</button>
       </form>
     </section>
-    <section aria-labelledby="audit-title"><h2 id="audit-title" data-t="audit">Historial de ajustes</h2><ul id="changes"></ul></section>
+    <section aria-labelledby="audit-title"><div class="section-head"><h2 id="audit-title" data-t="audit">Historial de ajustes</h2><span id="pending-count" class="badge"></span></div>
+      <p id="role-guide"></p><button id="supervisor-shortcut" type="button" hidden data-t="reviewAsSupervisor">Revisar como supervisor</button>
+      <ul id="changes" class="history-list"></ul>
+    </section>
   </div>
   <footer data-t="footer">Solo datos ficticios. Puedes alternar empresas y roles para probar los permisos. Los registros de cada sesión se eliminan automáticamente al caducar.</footer>
 </main>
